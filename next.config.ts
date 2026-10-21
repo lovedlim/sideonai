@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
     qualities: [45, 60, 75],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // 한국소비자원 2차 실습 사이트(Cloudflare Workers). 주소는 www.sideonai.com/kca 그대로 보이고 내용은 Worker 가 준다
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/kca", destination: "https://practice-site.sfa-walkie-talkie.workers.dev/kca" },
+        { source: "/kca/:path*", destination: "https://practice-site.sfa-walkie-talkie.workers.dev/kca/:path*" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
