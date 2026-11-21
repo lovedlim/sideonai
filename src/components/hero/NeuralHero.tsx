@@ -20,7 +20,7 @@ function hasWebGL2(): boolean {
   }
 }
 
-function HeroCopy({ className = "" }: { className?: string }) {
+export function HeroCopy({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <p className="label-mono hero-rise mb-5">SideOnAI</p>
@@ -32,7 +32,7 @@ function HeroCopy({ className = "" }: { className?: string }) {
         {SLOGAN.split("AI").map((part, i, all) => (
           <span key={i}>
             {part}
-            {i < all.length - 1 && <span className="text-accent [text-shadow:0_0_36px_rgba(77,243,255,0.55)]">AI</span>}
+            {i < all.length - 1 && <span className="text-accent [text-shadow:0_0_36px_var(--hero-glow,rgba(77,243,255,0.55))]">AI</span>}
           </span>
         ))}
       </h1>
@@ -43,7 +43,7 @@ function HeroCopy({ className = "" }: { className?: string }) {
         <CtaLink
           href="#contact"
           location="hero"
-          className="rounded-full bg-accent px-6 py-3 text-[0.95rem] font-semibold text-bg transition hover:shadow-[0_0_32px_rgba(77,243,255,0.55)]"
+          className="rounded-full bg-accent px-6 py-3 text-[0.95rem] font-semibold text-bg transition hover:shadow-[0_0_32px_var(--hero-glow,rgba(77,243,255,0.55))]"
         >
           협업 문의하기
         </CtaLink>

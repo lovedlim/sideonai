@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NeuralHero from "@/components/hero/NeuralHero";
+import StationHero from "@/components/hero/station/StationHero";
 import OrgBand from "@/components/OrgBand";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -19,7 +19,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="main">
-        <NeuralHero />
+        <StationHero />
         <OrgBand />
         <Services />
         <TrackRecord />

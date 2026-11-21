@@ -49,12 +49,12 @@ body {
   /* 먹색 면: 문의와 하단 */
   /* 밤: 문의와 하단. 히어로와 같은 밤하늘로 닫는다 */
   .night {
-    --color-bg: #03060b;
-    --color-surface: #0a121c;
-    --color-raised: #12202e;
-    --color-line: rgba(120, 220, 255, 0.16);
-    --color-ink: #eaf6ff;
-    --color-muted: #8aa0b4;
+    --color-bg: #0e0a14;
+    --color-surface: #171120;
+    --color-raised: #20182a;
+    --color-line: rgba(255, 196, 160, 0.15);
+    --color-ink: #f6eee6;
+    --color-muted: #a89a92;
     --color-accent: #4df3ff;
     --color-accent-ink: #4df3ff;
     color-scheme: dark;
@@ -231,12 +231,12 @@ body {
    첫 화면만 처음 버전의 밤하늘·청록·주황 빛을 쓴다. .neon 안에서만 색 변수를 바꾼다. */
 @layer base {
   .neon {
-    --color-bg: #03060b;
-    --color-surface: #0a121c;
-    --color-raised: #101b28;
-    --color-line: rgba(120, 220, 255, 0.16);
-    --color-ink: #eaf6ff;
-    --color-muted: #8aa0b4;
+    --color-bg: #0e0a14;
+    --color-surface: #171120;
+    --color-raised: #20182a;
+    --color-line: rgba(255, 196, 160, 0.15);
+    --color-ink: #f6eee6;
+    --color-muted: #a89a92;
     --color-accent: #4df3ff;
     --color-warm: #ffb454;
     color-scheme: dark;
@@ -255,7 +255,7 @@ body {
 /* ---------- 히어로 ---------- */
 
 .hero-title {
-  text-shadow: 0 2px 30px rgba(3, 6, 11, 0.95), 0 0 2px rgba(3, 6, 11, 0.8);
+  text-shadow: 0 2px 30px rgba(14, 10, 20, 0.95), 0 0 2px rgba(14, 10, 20, 0.8);
 }
 
 /* 슬로건 블록의 순차 등장. 인트로에서 입자가 모이는 동안 한 줄씩 올라온다 */
@@ -451,7 +451,7 @@ body {
 
 /* ---------- 로고 아이덴트 (첫 방문 오프닝) ---------- */
 .ident {
-  background: radial-gradient(ellipse at center, #0a1626 0%, #03060b 70%);
+  background: radial-gradient(ellipse 120% 80% at 50% 100%, #8a4060 0%, #3d2752 38%, #141433 68%, #0e0a14 100%);
   cursor: pointer;
 }
 
@@ -474,8 +474,8 @@ body {
   right: -10%;
   top: 50%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #4df3ff 20%, #eaf6ff 50%, #4df3ff 80%, transparent);
-  box-shadow: 0 0 24px #4df3ff, 0 0 60px rgba(77, 243, 255, 0.6);
+  background: linear-gradient(90deg, transparent, var(--color-accent) 20%, #fff3e6 50%, var(--color-accent) 80%, transparent);
+  box-shadow: 0 0 24px var(--color-accent), 0 0 60px var(--hero-glow, rgba(77, 243, 255, 0.6));
   transform-origin: left;
   animation: ident-line 0.75s cubic-bezier(0.6, 0, 0.2, 1) both;
 }
@@ -528,12 +528,12 @@ body {
   }
   45% {
     opacity: 1;
-    text-shadow: 0 0 60px rgba(77, 243, 255, 1), 0 0 120px rgba(77, 243, 255, 0.7);
+    text-shadow: 0 0 60px var(--color-accent), 0 0 120px var(--hero-glow, rgba(77, 243, 255, 0.7));
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    text-shadow: 0 0 32px rgba(77, 243, 255, 0.55);
+    text-shadow: 0 0 32px var(--hero-glow, rgba(77, 243, 255, 0.55));
   }
 }
 
@@ -629,4 +629,35 @@ body {
   to {
     transform: translateX(130%);
   }
+}
+
+/* ---------- 테스트: 걷는 건물 히어로 ---------- */
+.station-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #141433 0%, #3d2752 30%, #8a4060 52%, #e0785a 70%, #f4a463 78%, #5b3a3a 84%, #0e0a14 100%);
+}
+.station-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 10, 20, 0.82) 0%, rgba(14, 10, 20, 0.6) 26%, rgba(14, 10, 20, 0.2) 44%, rgba(14, 10, 20, 0) 56%),
+    linear-gradient(180deg, rgba(14, 10, 20, 0.45) 0%, rgba(14, 10, 20, 0) 16%, rgba(14, 10, 20, 0) 80%, #0e0a14 100%);
+}
+@media (max-width: 1023px) {
+  .station-scrim {
+    background: linear-gradient(180deg, rgba(14, 10, 20, 0.35) 0%, rgba(14, 10, 20, 0.1) 30%, rgba(14, 10, 20, 0.6) 60%, #0e0a14 100%);
+  }
+}
+
+/* 노을 톤: 걷는 건물 히어로 안에서만 색 변수를 바꾼다(.neon 위에 덮어씀) */
+.neon.sunset {
+  --color-ink: #f7ecdb;
+  --color-muted: rgba(247, 236, 219, 0.62);
+  --color-line: rgba(247, 236, 219, 0.24);
+  --color-accent: #ff8a4c;
+  --color-accent-ink: #ff8a4c;
+  --color-warm: #ffc48a;
+  --hero-glow: rgba(255, 120, 70, 0.55);
 }
