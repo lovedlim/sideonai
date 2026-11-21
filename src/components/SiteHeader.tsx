@@ -6,15 +6,15 @@ import CtaLink from "@/components/CtaLink";
 import MobileMenu from "@/components/MobileMenu";
 import { NAV } from "@/data/site";
 
-// 헤더 바로 아래 섹션의 색을 따라간다. 3D 히어로 위에서는 청록(neon), 문의·하단 위에서는 먹색(night).
+// 헤더 바로 아래 섹션의 색을 따라간다. 노을 히어로 위에서는 주황(sunset), 그 밖의 3D 히어로 위에서는 청록(neon), 문의·하단 위에서는 먹색(night).
 function useOverNight() {
-  const [night, setNight] = useState<"" | "night" | "neon">("neon");
+  const [night, setNight] = useState<"" | "night" | "neon" | "neon sunset">("neon");
   useEffect(() => {
     let raf = 0;
     const check = () => {
       raf = 0;
       const el = document.elementFromPoint(window.innerWidth / 2, 66);
-      setNight(el?.closest(".neon") ? "neon" : el?.closest(".night") ? "night" : "");
+      setNight(el?.closest(".sunset") ? "neon sunset" : el?.closest(".neon") ? "neon" : el?.closest(".night") ? "night" : "");
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -46,7 +46,7 @@ export default function SiteHeader() {
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="logo-bug font-display text-2xl">
-          SideOn<span className="text-accent [text-shadow:0_0_14px_rgba(77,243,255,0.45)]">AI</span>
+          SideOn<span className="text-accent [text-shadow:0_0_14px_var(--hero-glow,rgba(77,243,255,0.45))]">AI</span>
         </Link>
         <nav aria-label="주요 메뉴" className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
@@ -59,7 +59,7 @@ export default function SiteHeader() {
           <CtaLink
             href="/#contact"
             location="header"
-            className={`rounded-full bg-accent px-5 py-2.5 text-sm font-bold transition hover:brightness-110 text-[#03060b]`}
+            className={`rounded-full bg-accent px-5 py-2.5 text-sm font-bold transition hover:brightness-110 text-[#0e0a14]`}
           >
             협업 문의
           </CtaLink>

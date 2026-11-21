@@ -51,7 +51,7 @@ export default function LogoIdent() {
       aria-hidden="true"
       onClick={() => setPhase("leave")}
       onAnimationEnd={(e) => e.animationName === "ident-out" && setPhase("off")}
-      className={`neon ident fixed inset-0 z-[100] flex items-center justify-center ${phase === "leave" ? "ident-leave" : ""}`}
+      className={`neon sunset ident fixed inset-0 z-[100] flex items-center justify-center ${phase === "leave" ? "ident-leave" : ""}`}
     >
       <div className="relative px-6">
         <span className="ident-line" />
