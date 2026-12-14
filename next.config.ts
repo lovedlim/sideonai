@@ -36,12 +36,6 @@ const nextConfig: NextConfig = {
         destination: "https://code.sideonai.com/",
         permanent: false,
       },
-      // 공유용 구글 드라이브 파일
-      {
-        source: "/share",
-        destination: "https://drive.google.com/file/d/1Sj8Oblu6R2OSlFZPN2xcv1IOgSs0tBr-/view?usp=drive_link",
-        permanent: false,
-      },
     ];
   },
 };
