@@ -1,7 +1,7 @@
 import { get } from "@vercel/blob";
-import { findFile, LINK_TTL_MS, passwordMatches, periodState, sign, signatureValid } from "@/lib/share-access";
+import { findFile, findShare, LINK_TTL_MS, passwordMatches, periodState, sign, signatureValid } from "@/lib/share-access";
 
-// POST: 기간과 비밀번호를 확인하고 2분짜리 내려받기 주소를 준다
+// POST: 기간과 비밀번호를 확인한다. file 이 있으면 2분짜리 내려받기 주소를 준다
 // GET: 그 주소를 다시 확인하고 비공개 Blob 의 파일을 흘려보낸다
 export const preferredRegion = "icn1";
 export const maxDuration = 300;
@@ -18,20 +18,24 @@ export async function POST(request: Request) {
   if (!password || !secret) return fail(500, "다운로드 설정에 문제가 있습니다. 강사에게 알려 주세요.");
 
   const body = await request.json().catch(() => null);
-  const found = findFile(body?.id, body?.file);
-  if (!found || typeof body.password !== "string") return fail(400, "잘못된 요청입니다.");
+  const share = findShare(body?.id);
+  if (!share || typeof body.password !== "string") return fail(400, "잘못된 요청입니다.");
 
   const now = Date.now();
-  const state = periodState(found.share, now);
-  if (state !== "open") return periodError(state, found.share.periodLabel);
+  const state = periodState(share, now);
+  if (state !== "open") return periodError(state, share.periodLabel);
   if (!passwordMatches(body.password, password, secret)) return fail(401, "비밀번호가 맞지 않습니다.");
+  if (body.file === undefined) return Response.json({ ok: true }, { headers: noStore });
+
+  const file = findFile(share.id, body.file)?.file;
+  if (!file) return fail(400, "잘못된 요청입니다.");
 
   const exp = now + LINK_TTL_MS;
   const query = new URLSearchParams({
-    id: found.share.id,
-    file: found.file.key,
+    id: share.id,
+    file: file.key,
     exp: String(exp),
-    sig: sign(found.share.id, found.file.key, exp, secret),
+    sig: sign(share.id, file.key, exp, secret),
   });
   return Response.json({ url: `/api/share/download?${query}` }, { headers: noStore });
 }

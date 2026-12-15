@@ -4,8 +4,12 @@ import { shares, type LockedShare } from "../data/shares";
 // 잠긴 공유 자료의 기간·비밀번호·내려받기 주소 검사. 모두 서버에서만 쓴다
 export const LINK_TTL_MS = 2 * 60 * 1000;
 
+export function findShare(id: unknown) {
+  return shares.find((s): s is LockedShare => "files" in s && s.id === id);
+}
+
 export function findFile(id: unknown, key: unknown) {
-  const share = shares.find((s): s is LockedShare => "files" in s && s.id === id);
+  const share = findShare(id);
   const file = share?.files.find((f) => f.key === key);
   return share && file ? { share, file } : null;
 }
