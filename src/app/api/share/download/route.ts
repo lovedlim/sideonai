@@ -1,7 +1,8 @@
 import { get } from "@vercel/blob";
 import { findFile, findShare, LINK_TTL_MS, passwordMatches, periodState, sign, signatureValid } from "@/lib/share-access";
+import { claimDevice, DEVICE_COOKIE, readDevice } from "@/lib/share-quota";
 
-// POST: 기간과 비밀번호를 확인한다. file 이 있으면 2분짜리 내려받기 주소를 준다
+// POST: 기간과 비밀번호를 확인한다. file 이 있으면 기기 수를 세고 2분짜리 내려받기 주소를 준다
 // GET: 그 주소를 다시 확인하고 비공개 Blob 의 파일을 흘려보낸다
 export const preferredRegion = "icn1";
 export const maxDuration = 300;
@@ -30,6 +31,16 @@ export async function POST(request: Request) {
   const file = findFile(share.id, body.file)?.file;
   if (!file) return fail(400, "잘못된 요청입니다.");
 
+  const device = readDevice(request.headers.get("cookie")) ?? crypto.randomUUID();
+  try {
+    if (!(await claimDevice(share.id, device, share.maxDevices))) {
+      return fail(403, "받을 수 있는 인원이 모두 찼습니다. 강사에게 알려 주세요.");
+    }
+  } catch (error) {
+    console.error("share quota", error);
+    return fail(503, "잠시 문제가 생겼습니다. 조금 뒤 다시 시도해 주세요.");
+  }
+
   const exp = now + LINK_TTL_MS;
   const query = new URLSearchParams({
     id: share.id,
@@ -37,7 +48,12 @@ export async function POST(request: Request) {
     exp: String(exp),
     sig: sign(share.id, file.key, exp, secret),
   });
-  return Response.json({ url: `/api/share/download?${query}` }, { headers: noStore });
+  return Response.json({ url: `/api/share/download?${query}` }, {
+    headers: {
+      ...noStore,
+      "Set-Cookie": `${DEVICE_COOKIE}=${device}; Path=/api/share; Max-Age=172800; HttpOnly; Secure; SameSite=Lax`,
+    },
+  });
 }
 
 export async function GET(request: Request) {

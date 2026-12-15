@@ -5,7 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 type Props = {
   id: string;
   title: string;
-  periodLabel: string;
+  note: string;
   files: { key: string; label: string }[];
 };
 
@@ -25,7 +25,7 @@ async function request(body: Record<string, string>): Promise<{ url?: string; er
 
 // 목록에는 한 줄만 보이고, 누르면 창이 열린다. 비밀번호를 한 번 확인하면 파일별 받기 버튼이 나온다
 // 비밀번호와 기간은 서버(/api/share/download)가 검사한다
-export default function LockedDownload({ id, title, periodLabel, files }: Props) {
+export default function LockedDownload({ id, title, note, files }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const uid = useId();
   const [password, setPassword] = useState("");
@@ -67,7 +67,7 @@ export default function LockedDownload({ id, title, periodLabel, files }: Props)
       >
         <span>
           {title}
-          <span className="mt-1 block text-sm text-muted">{periodLabel} 공개</span>
+          <span className="mt-1 block text-sm text-muted">{note}</span>
         </span>
         <svg
           role="img"

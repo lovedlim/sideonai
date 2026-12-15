@@ -26,7 +26,7 @@ export default function SharePage() {
                   <LockedDownload
                     id={s.id}
                     title={s.title}
-                    periodLabel={s.periodLabel}
+                    note={s.note}
                     files={s.files.map(({ key, label }) => ({ key, label }))}
                   />
                 ) : (
@@ -34,9 +34,12 @@ export default function SharePage() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-4 py-5 text-lg transition hover:text-accent"
+                    className="flex items-center justify-between gap-4 py-5 text-lg transition hover:text-accent-ink"
                   >
-                    {s.title}
+                    <span>
+                      {s.title}
+                      <span className="mt-1 block text-sm text-muted">{s.note}</span>
+                    </span>
                     <span aria-hidden className="text-muted">↗</span>
                   </a>
                 )}
